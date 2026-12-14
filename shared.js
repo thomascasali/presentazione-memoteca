@@ -118,7 +118,7 @@
     }
     var s0 = size();
     root.classList.toggle('portrait', s0.p);
-    root.classList.toggle('tall', s0.h > 760);
+    root.classList.toggle('tall', !s0.p && s0.h > 760);
     var plugins = [RevealNotes];
     if (window.RevealHighlight) plugins.push(RevealHighlight);
     Reveal.initialize({
@@ -132,14 +132,20 @@
       fragments: true, help: true, pdfSeparateFragments: false, pdfMaxPagesPerSlide: 1,
       plugins: plugins
     });
+    var lastW = s0.w, lastH = s0.h, raf = 0;
     function relayout() {
+      raf = 0;
       var s = size();
       root.classList.toggle('portrait', s.p);
-      root.classList.toggle('tall', s.h > 760);
-      Reveal.configure({ width: s.w, height: s.h });
+      root.classList.toggle('tall', !s.p && s.h > 760);
+      if (s.w !== lastW || s.h !== lastH) {
+        lastW = s.w; lastH = s.h;
+        Reveal.configure({ width: s.w, height: s.h });
+      }
       Reveal.layout();
     }
-    window.addEventListener('resize', relayout);
+    function scheduleRelayout() { if (!raf) raf = requestAnimationFrame(relayout); }
+    window.addEventListener('resize', scheduleRelayout);
     window.addEventListener('orientationchange', function () { setTimeout(relayout, 150); });
     Reveal.addKeyBinding({ keyCode: 76, key: 'L', description: 'Lingua IT/EN · Language' }, function () { KB.toggleLang(); });
     Reveal.addKeyBinding({ keyCode: 73, key: 'I', description: 'Indice · Index' }, function () {

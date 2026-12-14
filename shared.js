@@ -120,7 +120,7 @@
     var plugins = [RevealNotes];
     if (window.RevealHighlight) plugins.push(RevealHighlight);
     Reveal.initialize({
-      width: s0.w, height: s0.h, margin: 0.02, minScale: 0.2, maxScale: 2.5,
+      width: s0.w, height: s0.h, margin: 0.01, minScale: 0.2, maxScale: 2.5,
       center: false, display: 'flex', scrollActivationWidth: null,
       hash: true, history: false,
       controls: true, controlsTutorial: false, controlsLayout: 'bottom-right',

@@ -6,7 +6,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Memoteca">
 <meta property="og:title" content="Memoteca: sotto il cofano">
-<meta property="og:description" content="Memoteca: a working method for Claude Code. Shared, curated knowledge across projects, a lead that delegates to agents on three model tiers, and a reviewer gate before anything counts as done.">
+<meta property="og:description" content="Memoteca: a working method for Claude Code. Shared, curated knowledge across projects, a lead that delegates to agents on four model tiers, and a reviewer gate before anything counts as done.">
 <meta property="og:url" content="https://thomascasali.github.io/presentazione-memoteca/sotto-il-cofano.html">
 <meta property="og:image" content="https://thomascasali.github.io/presentazione-memoteca/assets/og-memoteca.png">
 <meta property="og:image:width" content="1280">
@@ -35,11 +35,11 @@
   <h1><span lang="it">Sotto il cofano</span><span lang="en">Under the hood</span></h1>
   <p class="lead"><span lang="it">Come sono fatti i pezzi del sistema, riga per riga.</span><span lang="en">How the pieces of the system are built, line by line.</span></p>
   <div class="cols2"><ul class="list">
-    <li><span lang="it">Il bootstrap di una sessione</span><span lang="en">A session's bootstrap</span></li><li><span lang="it">CLAUDE.md globale e di progetto</span><span lang="en">Global and project CLAUDE.md</span></li><li><span lang="it">L'orchestratore</span><span lang="en">The orchestrator</span></li><li><span lang="it">Un agente e una skill</span><span lang="en">An agent and a skill</span></li></ul>
+    <li><span lang="it">Il bootstrap di una sessione</span><span lang="en">A session's bootstrap</span></li><li><span lang="it">CLAUDE.md globale e di progetto</span><span lang="en">Global and project CLAUDE.md</span></li><li><span lang="it">L'orchestratore</span><span lang="en">The orchestrator</span></li><li><span lang="it">Un agente e una skill</span><span lang="en">An agent and a skill</span></li><li><span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></li></ul>
   <ul class="list"><li><span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></li><li><span lang="it">La KB stabile</span><span lang="en">The stable KB</span></li><li><span lang="it">Il giro completo</span><span lang="en">The full loop</span></li></ul></div>
   <p lang="it" class="keys-row"><kbd>←</kbd><kbd>→</kbd> o spazio: avanti · <kbd>Esc</kbd> panoramica · <kbd>S</kbd> note · <kbd>L</kbd> lingua · <kbd>I</kbd> indice</p><p lang="en" class="keys-row"><kbd>←</kbd><kbd>→</kbd> or space: next · <kbd>Esc</kbd> overview · <kbd>S</kbd> notes · <kbd>L</kbd> language · <kbd>I</kbd> index</p>
 </div>
-<aside class="notes"><div lang="it"><p>Gli estratti vengono dal repository pubblico di Memoteca alla versione 0.4.1: li verifica chiunque lo cloni. Fanno eccezione i due CLAUDE.md (slide 2 e 3 della sezione): sono esempi semplificati, perché il mio file reale è personale. Gli estratti in italiano sono tradotti nella versione inglese, con la nota.</p></div><div lang="en"><p>The excerpts come from the public Memoteca repository at version 0.4.1: anyone who clones it can check them. The exception is the two CLAUDE.md files (slides 2 and 3 of this section): they are simplified examples, because my real file is personal. Excerpts that are in Italian are translated in the English version, with a note.</p></div></aside>
+<aside class="notes"><div lang="it"><p>Gli estratti vengono dal repository pubblico di Memoteca alla versione 0.7.0: li verifica chiunque lo cloni. Fanno eccezione i due CLAUDE.md (slide 2 e 3 della sezione): sono esempi semplificati, perché il mio file reale è personale. Gli estratti in italiano sono tradotti nella versione inglese, con la nota.</p></div><div lang="en"><p>The excerpts come from the public Memoteca repository at version 0.7.0: anyone who clones it can check them. The exception is the two CLAUDE.md files (slides 2 and 3 of this section): they are simplified examples, because my real file is personal. Excerpts that are in Italian are translated in the English version, with a note.</p></div></aside>
 </section>
 <section class="stack">
 <section id="bootstrap" class="g-agents">
@@ -56,12 +56,12 @@
 <p class="src mono small"><span lang="it">~/.claude/CLAUDE.md · schema semplificato (il file reale è personale)</span><span lang="en">~/.claude/CLAUDE.md · simplified outline (the real file is personal)</span></p>
 <pre lang="it"><code class="language-markdown" data-trim data-line-numbers="1-5">## Basi di conoscenza        &lt;- puntatori a KB stabile e LLM Wiki
 ## Standard obbligatori      &lt;- riepilogo; il testo arriva per progetto
-## Orchestrazione            &lt;- lead, tre livelli di modello, gate del reviewer
+## Orchestrazione            &lt;- lead, quattro livelli di modello, gate del reviewer
 ## Stile di comunicazione    &lt;- quando parlare, quando lavorare in silenzio
 ## Code review incrementale  &lt;- si rivede solo il diff dall&#x27;ultimo SHA</code></pre>
 <pre lang="en"><code class="language-markdown" data-trim data-line-numbers="1-5">## Knowledge bases           &lt;- pointers to the stable KB and the LLM Wiki
 ## Mandatory standards       &lt;- summary; the full text comes per project
-## Orchestration             &lt;- lead, three model tiers, reviewer gate
+## Orchestration             &lt;- lead, four model tiers, reviewer gate
 ## Communication style       &lt;- when to talk, when to work in silence
 ## Incremental code review   &lt;- review only the diff since the last SHA</code></pre>
 </div></div>
@@ -142,28 +142,30 @@
 <h2><span lang="it">Non è codice: è un file di testo</span><span lang="en">Not code: a text file</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">docs/orchestrazione.md · docs/orchestration.md</span><span lang="en">docs/orchestrazione.md · docs/orchestration.md</span></p>
-<pre lang="it"><code class="language-markdown" data-trim data-line-numbers="1-3,9">## Flusso di orchestrazione (vale per ogni lavoro non banale)
+<pre lang="it"><code class="language-markdown" data-trim data-line-numbers="1-3,10">## Flusso di orchestrazione (vale per ogni lavoro non banale)
 Tu sei il lead: pianifica, decomponi, delega ai subagent — non eseguire
 tu il lavoro — e sintetizza. Mostra prima il piano, poi esegui.
 - Incarichi piccoli, chiusi, provabili -&gt; quick-worker (default)
 - Causa sconosciuta, scelta vera, modifiche ampie -&gt; fast-worker
 - Design, piani, secondo parere -&gt; deep-reasoner
+- Opus è tornato incompleto o sbagliato -&gt; fable-reasoner, con il lavoro di Opus allegato
 - Se un livello fallisce, rilancia quello sopra con il lavoro già fatto allegato.
 - Per il resto scegli lo specialista dalla description del pool.
 - Gate obbligatorio: prima di dichiarare finito, passa da `reviewer`.
 - Eccezione: task banali/conversazionali in prima persona, senza cerimonia.</code></pre>
-<pre lang="en"><code class="language-markdown" data-trim data-line-numbers="1-3,9">## Orchestration flow (applies to all non-trivial work)
+<pre lang="en"><code class="language-markdown" data-trim data-line-numbers="1-3,10">## Orchestration flow (applies to all non-trivial work)
 You are the lead: plan, decompose, delegate to subagents — don&#x27;t do
 the work yourself — and synthesize. Show the plan first, then execute.
 - Small, closed, testable jobs -&gt; quick-worker (default)
 - Unknown cause, real choice, wide changes -&gt; fast-worker
 - Design, plans, second opinion -&gt; deep-reasoner
+- Opus came back incomplete or wrong -&gt; fable-reasoner, with the Opus work attached
 - Relaunch one tier up, with the previous work attached, when a tier fails.
 - For everything else, pick the specialist from the pool&#x27;s description.
 - Mandatory gate: before declaring done, pass through `reviewer`.
 - Exception: trivial/conversational tasks done directly, no ceremony.</code></pre>
 </div>
-<ul class="caps cc"><li><span lang="it">Chi orchestra non esegue: pianifica e delega.</span><span lang="en">Whoever orchestrates does not execute: it plans and delegates.</span></li><li><span lang="it">Tre livelli di modello, il più economico che basta.</span><span lang="en">Three model tiers, the cheapest that is enough.</span></li><li><span lang="it">Se un livello fallisce, si sale con il lavoro allegato.</span><span lang="en">If a tier fails, move up with the work attached.</span></li><li><span lang="it">Il gate: prima di dire finito, passa dal reviewer.</span><span lang="en">The gate: before saying done, go through the reviewer.</span></li></ul></div>
+<ul class="caps cc"><li><span lang="it">Chi orchestra non esegue: pianifica e delega.</span><span lang="en">Whoever orchestrates does not execute: it plans and delegates.</span></li><li><span lang="it">Quattro livelli di modello, il più economico che basta.</span><span lang="en">Four model tiers, the cheapest that is enough.</span></li><li><span lang="it">Se un livello fallisce, si sale con il lavoro allegato.</span><span lang="en">If a tier fails, move up with the work attached.</span></li><li><span lang="it">Il gate: prima di dire finito, passa dal reviewer.</span><span lang="en">The gate: before saying done, go through the reviewer.</span></li></ul></div>
 <aside class="notes"><div lang="it"><p>È il blocco reale di docs/orchestrazione.md (versione inglese: docs/orchestration.md), l'esempio di politica che il documento propone di adattare. Vale perché sta scritto nel CLAUDE.md, non perché lo si ripete nei prompt.</p></div><div lang="en"><p>This is the block from docs/orchestration.md (Italian version: docs/orchestrazione.md), the example policy the doc suggests adapting. It holds because it is written in CLAUDE.md, not because it is repeated in prompts.</p></div></aside>
 </section>
 <section id="agente" class="g-agents">
@@ -228,9 +230,44 @@ No completion claims without fresh evidence of execution.
 <ul class="caps cc"><li><span lang="it">La description dice quando si accende e quando NON usarla. Cinque passi fissi prima di «fatto».</span><span lang="en">The description says when it switches on and when NOT to use it. Five steps in fixed order, before writing “done”.</span></li></ul></div>
 <aside class="notes"><div lang="it"><p>Estratto con [...] dove il testo è lungo: la description completa e le sezioni dopo la regola sono nel file. Una skill si accende quando il contesto somiglia alla sua description: nessun comando da digitare. Se la description è vaga, scatta troppo spesso o mai.</p></div><div lang="en"><p>Excerpt with [...] where the text is long: the full description and the sections after the rule are in the file. A skill switches on when the context resembles its description: no command to type. If the description is vague, it fires too often or never.</p></div></aside>
 </section>
+<section id="standard" class="g-agents">
+<p class="eyebrow mono"><span class="no">07</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
+<h2>standards/contrasto-ui.md</h2>
+<div class="body"><div class="excerpt">
+<p class="src mono small"><span lang="it">standards/contrasto-ui.md</span><span lang="en">standards/contrasto-ui.md · translated excerpt, the original is in Italian</span></p>
+<pre lang="it"><code class="language-markdown" data-trim data-line-numbers="4-8">---
+id: contrasto-ui
+titolo: Contrasto e accessibilità UI
+quando:
+  - dir:frontend
+  - dir:webapp
+  - file:pubspec.yaml
+  - contains:package.json:&quot;(vue|react|vite|svelte|next|nuxt|@angular/core)&quot;
+---
+- **Contrasto e accessibilità UI** (app e webapp): testo normale almeno 4.5:1 sullo sfondo, testo grande e
+  componenti d&#x27;interfaccia (bordi, icone, focus) almeno 3:1, in tema chiaro e scuro. Mai testo grigio chiaro su
+  bianco né testo su immagine senza velo. Lo stato non si comunica col solo colore. Il focus da tastiera è sempre
+  visibile. Controlla i valori con uno strumento, non a occhio, prima del rilascio.</code></pre>
+<pre lang="en"><code class="language-markdown" data-trim data-line-numbers="4-8">---
+id: contrasto-ui
+titolo: UI contrast and accessibility
+quando:
+  - dir:frontend
+  - dir:webapp
+  - file:pubspec.yaml
+  - contains:package.json:&quot;(vue|react|vite|svelte|next|nuxt|@angular/core)&quot;
+---
+- **UI contrast and accessibility** (apps and webapps): normal text at least 4.5:1 against the background, large
+  text and interface components (borders, icons, focus) at least 3:1, in light and dark themes. Never light gray
+  text on white, nor text on an image without an overlay. State is not conveyed by color alone. Keyboard focus is
+  always visible. Check the values with a tool, not by eye, before release.</code></pre>
+</div>
+<ul class="caps cc"><li><span lang="it">quando: dice a quali progetti si applica la scheda. Basta un marcatore.</span><span lang="en">quando: says which projects the card applies to. One marker is enough.</span></li><li><span lang="it">Il corpo è la regola, scritta corta: è contesto che si paga a ogni avvio.</span><span lang="en">The body is the rule, kept short: it is context you pay for at every start.</span></li></ul></div>
+<aside class="notes"><div lang="it"><p>È la scheda vera di standards/ alla 0.7.0, copiata per intero. I marcatori sono nel frontmatter: dir: e file: cercano una cartella o un file (fino a profondità 2), contains: cerca una regex dentro un file, nei primi 100 KB. Quando l'hook di avvio trova almeno un marcatore, inietta il corpo sotto «Standard del progetto». Le altre due schede incluse sono container-temporanei e login-social. Le schede proprie stanno in una cartella indicata da MEMOTECA_STANDARDS_DIR.</p></div><div lang="en"><p>This is the real card from standards/ at 0.7.0, copied whole. The markers sit in the frontmatter: dir: and file: look for a folder or a file (up to depth 2), contains: looks for a regex inside a file, in the first 100 KB. When the startup hook finds at least one marker, it injects the body under "Standard del progetto". The other two bundled cards are container-temporanei and login-social. Your own cards live in a folder pointed to by MEMOTECA_STANDARDS_DIR.</p></div></aside>
+</section>
 <section class="stack">
 <section id="wiki" class="g-know">
-<p class="eyebrow mono"><span class="no">07</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">Come è fatta la wiki</span><span lang="en">How the wiki is built</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -261,7 +298,7 @@ No completion claims without fresh evidence of execution.
 <aside class="notes"><div lang="it"><p>La wiki è append-mostly: le decisioni superate si segnano come superseded, non si cancellano. Premere avanti per l'intestazione di una pagina.</p></div><div lang="en"><p>The wiki is append-mostly: superseded decisions are marked as such, not deleted. Press forward for a page header.</p></div></aside>
 </section>
 <section id="wiki-pagina" class="g-know">
-<p class="eyebrow mono"><span class="no">07</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">L'intestazione di una pagina</span><span lang="en">A page header</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -286,22 +323,26 @@ No completion claims without fresh evidence of execution.
 </section>
 <section class="stack">
 <section id="kb-stabile" class="g-know">
-<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Cosa contiene</span><span lang="en">What it holds</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">README.md · estratto, originale in inglese</span><span lang="en">README.md</span></p>
-<pre lang="it"><code class="language-plaintext" data-trim data-line-numbers="2-4">memoteca/
-├── agents/              # 13 subagent con frontmatter
+<pre lang="it"><code class="language-plaintext" data-trim data-line-numbers="2-4,6">memoteca/
+├── hooks/               # hooks.json: hook SessionStart (solo plugin)
+├── standards/           # Schede di standard iniettate all'avvio per contesto
+├── agents/              # 14 subagent con frontmatter
 ├── patterns/            # pattern + note di campo personali
-├── skills/              # 6 skill proprie
+├── skills/              # 13 skill
 ├── commands/            # comandi slash /kb-*
 ├── llm-wiki-template/   # template per la wiki viva
 ├── project-memories/    # template ed esempi anonimizzati
 └── [...]</code></pre>
-<pre lang="en"><code class="language-plaintext" data-trim data-line-numbers="2-4">memoteca/
-├── agents/              # 13 subagents with frontmatter
+<pre lang="en"><code class="language-plaintext" data-trim data-line-numbers="2-4,6">memoteca/
+├── hooks/               # hooks.json: SessionStart hook (plugin only)
+├── standards/           # Standard cards injected at session start by project context
+├── agents/              # 14 subagents with frontmatter
 ├── patterns/            # patterns + personal field notes
-├── skills/              # 6 custom skills
+├── skills/              # 13 skills
 ├── commands/            # /kb-* slash commands
 ├── llm-wiki-template/   # Template for the living wiki
 ├── project-memories/    # Template + anonymized examples
@@ -311,7 +352,7 @@ No completion claims without fresh evidence of execution.
 <aside class="notes"><div lang="it"><p>L'albero del repository: agenti, pattern, skill, comandi, template. Premere avanti per l'esame di promozione.</p></div><div lang="en"><p>The repository tree: agents, patterns, skills, commands, templates. Press forward for the promotion exam.</p></div></aside>
 </section>
 <section id="kb-esame" class="g-know">
-<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Si entra solo per promozione</span><span lang="en">You get in only by promotion</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">commands/kb-promote.md</span><span lang="en">commands/kb-promote.md · translated excerpt, the original is in Italian</span></p>
@@ -340,7 +381,7 @@ And in every case:
 </section>
 </section>
 <section id="giro" class="g-end">
-<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
+<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
 <h2><span lang="it">Il cerchio si chiude nella sessione dopo</span><span lang="en">The loop closes in the next session</span></h2>
 <div class="body"><div class="flow loop">
 <div class="step"><span class="num mono">1</span><h3><span lang="it">Sessione</span><span lang="en">Session</span></h3><p><span lang="it">grezza</span><span lang="en">raw</span></p></div>

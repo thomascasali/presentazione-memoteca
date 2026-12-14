@@ -99,7 +99,10 @@ dd{margin:2px 0 0;font-size:var(--fs-sm);color:var(--text);line-height:1.3}
 
 /* modelli */
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tier.t1{--acc:var(--teal)} .tier.t2{--acc:var(--blue)} .tier.t3{--acc:var(--purple)}
+.tier.t1{--acc:var(--teal)} .tier.t2{--acc:var(--blue)} .tier.t3{--acc:var(--purple)} .tier.t4{--acc:var(--terra)}
+.tiers.four{grid-template-columns:repeat(4,1fr);gap:16px}
+.tiers.four p{font-size:var(--fs-xs)} .tiers.four .small{font-size:17px}
+#standard-avvio .card p,#standard-avvio .card code{font-size:var(--fs-xs)} #standard-avvio .dim{font-size:var(--fs-xs)} #standard-avvio .body{gap:14px}
 .tier .small{color:var(--muted);margin-bottom:10px}
 
 /* specialisti */

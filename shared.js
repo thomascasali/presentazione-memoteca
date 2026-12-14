@@ -112,11 +112,13 @@
     var mq = window.matchMedia('(orientation: portrait) and (max-width: 820px)');
     common();
     function size() {
-      if (isPrint || !mq.matches) return { w: 1280, h: 720, p: false };
+      if (isPrint) return { w: 1280, h: 720, p: false };
+      if (!mq.matches) return { w: 1280, h: Math.max(720, Math.round(1280 * window.innerHeight / window.innerWidth)), p: false };
       return { w: 480, h: 900, p: true };
     }
     var s0 = size();
     root.classList.toggle('portrait', s0.p);
+    root.classList.toggle('tall', s0.h > 760);
     var plugins = [RevealNotes];
     if (window.RevealHighlight) plugins.push(RevealHighlight);
     Reveal.initialize({
@@ -133,6 +135,7 @@
     function relayout() {
       var s = size();
       root.classList.toggle('portrait', s.p);
+      root.classList.toggle('tall', s.h > 760);
       Reveal.configure({ width: s.w, height: s.h });
       Reveal.layout();
     }

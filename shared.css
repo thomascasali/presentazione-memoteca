@@ -465,3 +465,9 @@ html.portrait .sim .actor{font-size:15px;padding:3px 8px}
 html.portrait .tbl.map .trow{grid-template-columns:1fr;gap:1px;padding:5px 2px;font-size:19px}
 html.portrait .tbl.map .tto::before{content:"→ ";color:var(--muted)}
 .map-note{font-size:var(--fs-xs);color:var(--muted);margin:0}
+html.portrait #portabile .body{gap:10px}
+html.portrait #portabile .card p{font-size:18px;line-height:1.28}
+html.portrait #portabile .card h3{font-size:22px}
+html.portrait #portabile .callout.sm{font-size:18px;margin-right:56px}
+html:not(.portrait) #portabile .card p{font-size:calc(var(--fs-sm) - 3px)}
+html:not(.portrait) #portabile .callout.sm{font-size:calc(var(--fs-sm) - 4px)}

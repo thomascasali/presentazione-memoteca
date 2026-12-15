@@ -471,3 +471,14 @@ html.portrait #portabile .card h3{font-size:22px}
 html.portrait #portabile .callout.sm{font-size:18px;margin-right:56px}
 html:not(.portrait) #portabile .card p{font-size:calc(var(--fs-sm) - 3px)}
 html:not(.portrait) #portabile .callout.sm{font-size:calc(var(--fs-sm) - 4px)}
+#provalo .body{gap:8px}
+#provalo .body>p:not(.dim){font-size:calc(var(--fs-sm) + 1px)}
+#provalo .dim{font-size:calc(var(--fs-xs) + 1px);margin:0}
+#provalo pre{margin:0}
+html.portrait #provalo .body{gap:6px}
+html.portrait #provalo .body>p:not(.dim){font-size:20px}
+html.portrait #provalo .dim{font-size:17px}
+html:not(.portrait) #provalo .body{gap:5px}
+html:not(.portrait) #provalo .body>p:not(.dim){font-size:var(--fs-sm);margin:0}
+html:not(.portrait) #provalo .dim{font-size:var(--fs-xs)}
+html:not(.portrait) #provalo pre code{font-size:.74em;padding-top:2px;padding-bottom:2px}

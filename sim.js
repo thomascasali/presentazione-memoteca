@@ -6,10 +6,10 @@
   var DATA = {
     it: [
       {
-        tab: 'Notifiche push', term: '~/mia-app, sessione simulata',
+        tab: 'Notifiche push', term: '~/mia-webapp, sessione simulata',
         actors: [A('claudemd', 'CLAUDE.md'), A('kb', 'KB stabile e wiki'), A('specialist', 'integrations', 'Sonnet'), A('quick', 'quick-worker', 'Haiku'), A('skill', 'verifica-prima-di-completare'), A('reviewer', 'reviewer', 'Opus')],
         steps: [
-          { l: [['prompt', 'Aggiungi le notifiche push web alla mia app']], on: ['claudemd'], n: 'Il CLAUDE.md è già caricato prima del prompt: contiene la politica del lead.' },
+          { l: [['prompt', 'Aggiungi le notifiche push alla mia webapp']], on: ['claudemd'], n: 'La riga con Tu è il prompt che scrivi tu; tutto il resto è il sistema che lavora. Il CLAUDE.md è già caricato prima del prompt: contiene la politica del lead.' },
           { l: [['lead', 'Lead: guardo se in KB c\'è un pattern sul push web, prima di scrivere codice...']], on: ['kb'], n: 'Il lead cerca in KB invece di partire subito.' },
           { l: [['kb', 'KB: pattern 15, push web con FCM HTTP v1 senza SDK lato server'], ['kb', 'payload solo dati, token invalidi da potare, senza credenziali la funzione non fa nulla'], ['kb', 'trappola: un worker con la config cache sbagliata smette di consumare i job, senza errori']], on: ['kb'], n: 'Una trappola già pagata: nessun errore, solo notifiche che non partono.' },
           { l: [['agent', 'Lead → integrations: implementa il push seguendo il pattern 15']], on: ['specialist'], n: 'Un dominio con pattern propri va allo specialista (Sonnet), anche se il lavoro sembra piccolo.' },
@@ -153,10 +153,10 @@
     ],
     en: [
       {
-        tab: 'Push notifications', term: '~/my-app, simulated session',
+        tab: 'Push notifications', term: '~/my-webapp, simulated session',
         actors: [A('claudemd', 'CLAUDE.md'), A('kb', 'Stable KB and wiki'), A('specialist', 'integrations', 'Sonnet'), A('quick', 'quick-worker', 'Haiku'), A('skill', 'verifica-prima-di-completare'), A('reviewer', 'reviewer', 'Opus')],
         steps: [
-          { l: [['prompt', 'Add web push notifications to my app']], on: ['claudemd'], n: 'CLAUDE.md is already loaded before the prompt: it holds the lead\'s policy.' },
+          { l: [['prompt', 'Add push notifications to my web app']], on: ['claudemd'], n: 'The line marked You is the prompt you type; everything else is the system at work. CLAUDE.md is already loaded before the prompt: it holds the lead\'s policy.' },
           { l: [['lead', 'Lead: checking the KB for a web push pattern before writing code...']], on: ['kb'], n: 'The lead looks in the KB instead of starting right away.' },
           { l: [['kb', 'KB: pattern 15, web push through FCM HTTP v1 without the server SDK'], ['kb', 'data-only payloads, prune invalid tokens, no credentials means the feature does nothing'], ['kb', 'trap: a worker with the wrong config cache stops consuming jobs, with no errors']], on: ['kb'], n: 'A trap already paid for: no errors, just notifications that never go out.' },
           { l: [['agent', 'Lead → integrations: implement push following pattern 15']], on: ['specialist'], n: 'A domain with its own patterns goes to its specialist (Sonnet), even if the job looks small.' },

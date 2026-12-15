@@ -297,8 +297,20 @@ For each open case, urgent ones first:
 <p class="callout sm"><span lang="it">Agente: chi lavora. Skill: come lavora. Comando: quando lo decidi tu.</span><span lang="en">Agent: who works. Skill: how they work. Command: when you decide.</span></p></div>
 <aside class="notes"><div lang="it"><p>Il riepilogo di agente, skill e comando. L'agente è chi lavora e ha un modello suo. La skill è come si lavora e gira con il modello di chi la usa. Il comando è il momento che decidi tu. Oggi skill e comando sono lo stesso meccanismo in Claude Code, quindi la differenza sta in chi decide quando parte, non nel file.</p></div><div lang="en"><p>The recap of agent, skill and command. The agent is who works and has its own model. The skill is how to work and runs on the model of whoever uses it. The command is the moment you decide. In Claude Code, skills and commands are now the same mechanism, so the difference is who decides when it starts, not the file.</p></div></aside>
 </section>
+<section id="standard-intro" class="g-agents">
+<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">Una regola che vale sempre</span><span lang="en">A rule that always applies</span></p>
+<h2><span lang="it">Qui non decide nessuno</span><span lang="en">Here nobody decides</span></h2>
+<div class="body"><div class="cols2">
+<div class="card fragment"><h3><span lang="it">Agente, skill, comando</span><span lang="en">Agent, skill, command</span></h3>
+<p><span lang="it">C'è una description, e qualcuno la legge e decide: il lead, il modello o tu.</span><span lang="en">There is a description, and someone reads it and decides: the lead, the model or you.</span></p></div>
+<div class="card fragment"><h3><span lang="it">Scheda di standard</span><span lang="en">Standard card</span></h3>
+<p><span lang="it">Al posto della description c'è una lista di marcatori. La legge lo script di avvio: se il progetto ne ha uno, la regola è nel contesto prima della prima parola.</span><span lang="en">Instead of a description there is a list of markers. The startup script reads it: if the project has one, the rule is in context before the first word.</span></p></div>
+</div>
+<p class="callout sm"><span lang="it">Agente: chi lavora. Skill: come lavora. Comando: quando lo decidi tu. Standard: cosa vale sempre.</span><span lang="en">Agent: who works. Skill: how they work. Command: when you decide. Standard: what always applies.</span></p></div>
+<aside class="notes"><div lang="it"><p>Agente, skill, comando: in tutti e tre qualcuno legge una description e decide. Adesso un file dove non decide nessuno. È una scheda di standard: il campo quando non è una description, è una lista di marcatori. Li controlla lo script di avvio, non il modello.</p></div><div lang="en"><p>Agent, skill, command: in all three, someone reads a description and decides. Now a file where nobody decides. It is a standard card: the quando field is not a description, it is a list of markers. The startup script checks them, not the model.</p></div></aside>
+</section>
 <section id="standard" class="g-agents">
-<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
+<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
 <h2>standards/contrasto-ui.md</h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">standards/contrasto-ui.md</span><span lang="en">standards/contrasto-ui.md · translated excerpt, the original is in Italian</span></p>
@@ -329,12 +341,13 @@ quando:
   text on white, nor text on an image without an overlay. State is not conveyed by color alone. Keyboard focus is
   always visible. Check the values with a tool, not by eye, before release.</code></pre>
 </div>
-<ul class="caps cc"><li><span lang="it">quando: dice a quali progetti si applica la scheda. Basta un marcatore.</span><span lang="en">quando: says which projects the card applies to. One marker is enough.</span></li><li><span lang="it">Il corpo è la regola, scritta corta: è contesto che si paga a ogni avvio.</span><span lang="en">The body is the rule, kept short: it is context you pay for at every start.</span></li></ul></div>
-<aside class="notes"><div lang="it"><p>È la scheda vera di standards/ (dalla 0.7.0), copiata per intero. I marcatori sono nel frontmatter: dir: e file: cercano una cartella o un file (fino a profondità 2), contains: cerca una regex dentro un file, nei primi 100 KB. Quando l'hook di avvio trova almeno un marcatore, inietta il corpo sotto «Standard del progetto». Le altre due schede incluse sono container-temporanei e login-social. Le schede proprie stanno in una cartella indicata da MEMOTECA_STANDARDS_DIR.</p></div><div lang="en"><p>This is the real card from standards/ (since 0.7.0), copied whole. The markers sit in the frontmatter: dir: and file: look for a folder or a file (up to depth 2), contains: looks for a regex inside a file, in the first 100 KB. When the startup hook finds at least one marker, it injects the body under "Standard del progetto". The other two bundled cards are container-temporanei and login-social. Your own cards live in a folder pointed to by MEMOTECA_STANDARDS_DIR.</p></div></aside>
+<ul class="caps cc"><li><span lang="it">quando: dice a quali progetti si applica la scheda. Basta un marcatore.</span><span lang="en">quando: says which projects the card applies to. One marker is enough.</span></li><li><span lang="it">Il corpo è la regola, scritta corta: è contesto che si paga a ogni avvio.</span><span lang="en">The body is the rule, kept short: it is context you pay for at every start.</span></li></ul>
+<p class="callout sm"><span lang="it">Qui non decide nessun modello: lo script di avvio legge i marcatori e carica la regola.</span><span lang="en">No model decides here: the startup script reads the markers and loads the rule.</span></p></div>
+<aside class="notes"><div lang="it"><p>È la scheda vera di standards/ (dalla 0.7.0), copiata per intero. I marcatori sono nel frontmatter: dir: e file: cercano una cartella o un file (fino a profondità 2), contains: cerca una regex dentro un file, nei primi 100 KB. Quando l'hook di avvio trova almeno un marcatore, inietta il corpo sotto «Standard del progetto». Le altre due schede incluse sono container-temporanei e login-social. Le schede proprie stanno in una cartella indicata da MEMOTECA_STANDARDS_DIR.</p><p>Se il progetto ha un frontend o un'app, la regola sul contrasto è già nel contesto prima che tu scriva la prima parola. Non si attiva perché il lavoro le somiglia: vale sempre, in quel progetto. Per questo è corta: la paghi a ogni avvio.</p></div><div lang="en"><p>This is the real card from standards/ (since 0.7.0), copied whole. The markers sit in the frontmatter: dir: and file: look for a folder or a file (up to depth 2), contains: looks for a regex inside a file, in the first 100 KB. When the startup hook finds at least one marker, it injects the body under "Standard del progetto". The other two bundled cards are container-temporanei and login-social. Your own cards live in a folder pointed to by MEMOTECA_STANDARDS_DIR.</p><p>If the project has a frontend or an app, the contrast rule is already in context before you type the first word. It does not switch on because the work matches it: it always applies, in that project. That is why it is short: you pay for it at every start.</p></div></aside>
 </section>
 <section class="stack">
 <section id="wiki" class="g-know">
-<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">Come è fatta la wiki</span><span lang="en">How the wiki is built</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -365,7 +378,7 @@ quando:
 <aside class="notes"><div lang="it"><p>La wiki è append-mostly: le decisioni superate si segnano come superseded, non si cancellano. Premere avanti per l'intestazione di una pagina.</p></div><div lang="en"><p>The wiki is append-mostly: superseded decisions are marked as such, not deleted. Press forward for a page header.</p></div></aside>
 </section>
 <section id="wiki-pagina" class="g-know">
-<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">L'intestazione di una pagina</span><span lang="en">A page header</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -390,7 +403,7 @@ quando:
 </section>
 <section class="stack">
 <section id="kb-stabile" class="g-know">
-<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">14</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Cosa contiene</span><span lang="en">What it holds</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">README.md · estratto, originale in inglese</span><span lang="en">README.md</span></p>
@@ -421,7 +434,7 @@ quando:
 <aside class="notes"><div lang="it"><p>L'albero del repository: agenti, pattern, skill, comandi, template. Premere avanti per l'esame di promozione.</p></div><div lang="en"><p>The repository tree: agents, patterns, skills, commands, templates. Press forward for the promotion exam.</p></div></aside>
 </section>
 <section id="kb-esame" class="g-know">
-<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">14</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Si entra solo per promozione</span><span lang="en">You get in only by promotion</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">commands/kb-promote.md</span><span lang="en">commands/kb-promote.md · translated excerpt, the original is in Italian</span></p>
@@ -450,7 +463,7 @@ And in every case:
 </section>
 </section>
 <section id="giro" class="g-end">
-<p class="eyebrow mono"><span class="no">14</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
+<p class="eyebrow mono"><span class="no">15</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
 <h2><span lang="it">Il cerchio si chiude nella sessione dopo</span><span lang="en">The loop closes in the next session</span></h2>
 <div class="body"><div class="flow loop">
 <div class="step"><span class="num mono">1</span><h3><span lang="it">Sessione</span><span lang="en">Session</span></h3><p><span lang="it">grezza</span><span lang="en">raw</span></p></div>

@@ -456,3 +456,12 @@ html.portrait .sim .actor{font-size:15px;padding:3px 8px}
 #si-ripete .xlinks a{min-height:36px;padding:4px 12px}
 
 .tl.lead{font-size:inherit}
+.title-tag{color:var(--gold);font-size:calc(var(--fs-body) + 3px);font-family:'Fraunces',Georgia,serif}
+.tbl.map .trow{grid-template-columns:1fr 1.25fr;padding:6px 4px;font-size:calc(var(--fs-sm) - 3px);line-height:1.25}
+.tbl.map .trow.thead{font-size:var(--fs-xs);line-height:1.2}
+.tbl.map .tfrom{color:var(--text)}
+.tbl.map code{font-size:.88em;color:var(--teal)}
+.tbl.map .tfrom code{color:var(--gold)}
+html.portrait .tbl.map .trow{grid-template-columns:1fr;gap:1px;padding:5px 2px;font-size:19px}
+html.portrait .tbl.map .tto::before{content:"→ ";color:var(--muted)}
+.map-note{font-size:var(--fs-xs);color:var(--muted);margin:0}

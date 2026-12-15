@@ -1,4 +1,4 @@
-/* Simulatore "una sessione vera": nove scenari illustrativi in tre parti, JS vanilla. */
+/* Simulatore "una sessione vera": dieci scenari illustrativi in tre parti, JS vanilla. */
 (function () {
   'use strict';
   var A = function (id, label, tier) { return { id: id, label: label, tier: tier || '' }; };
@@ -34,6 +34,19 @@
           { l: [['success', 'wiki aggiornata: pagina del progetto e riga nel log'], ['lead', 'Lead: nota consolidata e rimossa da docs/kb-handoff/ (commit nel progetto se era tracciata)']], on: ['wiki', 'handoff'], n: 'La nota ha fatto da ponte, poi sparisce: la fonte resta la wiki.' }
         ],
         moral: 'Una sessione che non può scrivere in KB lascia una nota, non una lezione persa.'
+      },
+      {
+        tab: 'Da Codex a Claude', term: '~/mio-sito, sessione Codex simulata',
+        actors: [A('agentsmd', 'AGENTS.md'), A('codex', 'Codex CLI'), A('query', 'skill kb-query'), A('handoffskill', 'skill kb-handoff'), A('handoff', 'docs/kb-handoff/'), A('wiki', 'Wiki'), A('lead', 'Lead (Claude Code)')],
+        steps: [
+          { l: [['prompt', 'Aggiungi il login con Google e Apple a questo sito PHP']], on: ['agentsmd', 'codex'], n: 'L\'AGENTS.md globale è già caricato: dice dove sono KB e wiki, e che per Codex sono in sola lettura.' },
+          { l: [['agent', 'Codex: skill kb-query, leggo l\'indice della wiki'], ['kb', 'KB: trovata la guida al login social, la cito. È scritta per Laravel, il sito è PHP semplice']], on: ['query', 'wiki'], n: 'La conoscenza scritta con Claude serve anche a Codex, perché è markdown.' },
+          { l: [['agent', 'Codex: implemento e provo'], ['warn', 'Apple accetta solo URL di ritorno https, anche in sviluppo: niente localhost']], on: ['codex'], n: 'Una trappola che vale anche per altri progetti.' },
+          { l: [['prompt', 'Usa la skill kb-handoff per registrare questa lezione'], ['command', 'scrivo docs/kb-handoff/2026-12-15-apple-redirect-https.md'], ['success', 'sezioni: Cosa è stato imparato, Ambito, Dove va. Non la committo']], on: ['handoffskill', 'handoff'], n: 'Codex non scrive in KB né in wiki: lascia una nota nel repo, come una sessione cloud.' },
+          { l: [['prompt', '(Claude Code, nello stesso progetto) /kb-ingest handoff'], ['success', 'wiki aggiornata: pagina del progetto e riga nel log'], ['lead', 'Lead: nota consolidata e rimossa da docs/kb-handoff/']], on: ['lead', 'handoff', 'wiki'], n: 'Il passaggio lo fa Claude, che può scrivere in wiki.' },
+          { l: [['prompt', '(Claude Code, ~/altro-progetto) Aggiungiamo Sign in with Apple anche qui'], ['lead', 'Lead: nella wiki c\'è una lezione da mio-sito (nota di Codex): Apple vuole https anche in sviluppo'], ['success', 'configuro subito il ritorno https']], on: ['lead', 'wiki'], n: 'Giorni dopo, un altro progetto: la trappola non si paga due volte.' }
+        ],
+        moral: 'La lezione non ricorda con quale agente è nata.'
       },
       {
         tab: 'Promozione in KB', term: '~/llm-wiki, sessione simulata',
@@ -170,6 +183,19 @@
         moral: 'A session that cannot write to the KB leaves a note, not a lost lesson.'
       },
       {
+        tab: 'From Codex to Claude', term: '~/my-site, simulated Codex session',
+        actors: [A('agentsmd', 'AGENTS.md'), A('codex', 'Codex CLI'), A('query', 'kb-query skill'), A('handoffskill', 'kb-handoff skill'), A('handoff', 'docs/kb-handoff/'), A('wiki', 'Wiki'), A('lead', 'Lead (Claude Code)')],
+        steps: [
+          { l: [['prompt', 'Add Google and Apple sign-in to this PHP site']], on: ['agentsmd', 'codex'], n: 'The global AGENTS.md is already loaded: it says where the KB and wiki are, and that for Codex they are read-only.' },
+          { l: [['agent', 'Codex: kb-query skill, reading the wiki index'], ['kb', 'KB: found the social login guide, citing it. It is written for Laravel, the site is plain PHP']], on: ['query', 'wiki'], n: 'Knowledge written with Claude also serves Codex, because it is markdown.' },
+          { l: [['agent', 'Codex: implementing and testing'], ['warn', 'Apple accepts only https return URLs, even in development: no localhost']], on: ['codex'], n: 'A trap that applies to other projects too.' },
+          { l: [['prompt', 'Use the kb-handoff skill to record this lesson'], ['command', 'writing docs/kb-handoff/2026-12-15-apple-redirect-https.md'], ['success', 'sections: What was learned, Scope, Where it goes. Not committing it']], on: ['handoffskill', 'handoff'], n: 'Codex does not write to the KB or the wiki: it leaves a note in the repo, like a cloud session.' },
+          { l: [['prompt', '(Claude Code, same project) /kb-ingest handoff'], ['success', 'wiki updated: project page and line in the log'], ['lead', 'Lead: note consolidated and removed from docs/kb-handoff/']], on: ['lead', 'handoff', 'wiki'], n: 'Claude does this step, because it can write to the wiki.' },
+          { l: [['prompt', '(Claude Code, ~/other-project) Let\'s add Sign in with Apple here too'], ['lead', 'Lead: the wiki has a lesson from my-site (Codex note): Apple wants https even in development'], ['success', 'setting up the https return right away']], on: ['lead', 'wiki'], n: 'Days later, another project: the trap is not paid for twice.' }
+        ],
+        moral: 'The lesson doesn\'t remember which agent it came from.'
+      },
+      {
         tab: 'Promotion to KB', term: '~/llm-wiki, simulated session',
         actors: [A('claudemd', 'CLAUDE.md'), A('wiki', 'Wiki: concepts/'), A('exam', '/kb-promote'), A('kb', 'Stable KB: patterns')],
         steps: [
@@ -278,7 +304,8 @@
     it: ['Conoscenza', 'Orchestrazione', 'Qualità'],
     en: ['Knowledge', 'Orchestration', 'Quality']
   };
-  var PER = 3;
+  var STARTS = [0, 4, 7, 10];
+  function grpOf(sc) { for (var i = 0; i < STARTS.length - 1; i++) if (sc < STARTS[i + 1]) return i; return 0; }
 
   var st = { sc: 0, step: 0 };
   var el = {};
@@ -292,15 +319,17 @@
   function render() {
     var d = cur(), s = d.steps[st.step];
     el.bar.textContent = d.term;
-    var g = Math.floor(st.sc / PER);
+    var g = grpOf(st.sc);
     el.groups.forEach(function (b, i) {
       b.textContent = '';
-      var r = document.createElement('span'); r.className = 'num'; r.textContent = (i * PER + 1) + '–' + (i * PER + PER);
+      var r = document.createElement('span'); r.className = 'num'; r.textContent = (STARTS[i] + 1) + '–' + STARTS[i + 1];
       b.appendChild(r); b.appendChild(document.createTextNode(' ' + GROUPS[KB.lang][i]));
       b.setAttribute('aria-pressed', String(i === g));
     });
     el.tabs.forEach(function (b, i) {
-      var idx = g * PER + i;
+      var idx = STARTS[g] + i;
+      b.hidden = idx >= STARTS[g + 1];
+      if (b.hidden) return;
       b.textContent = '';
       var r = document.createElement('span'); r.className = 'num'; r.textContent = String(idx + 1);
       b.appendChild(r); b.appendChild(document.createTextNode(' ' + DATA[KB.lang][idx].tab));
@@ -357,8 +386,8 @@
     el.next = document.getElementById('sim-next');
     el.tabs = Array.prototype.slice.call(document.querySelectorAll('.sim-tab'));
     el.groups = Array.prototype.slice.call(document.querySelectorAll('.sim-grp'));
-    el.tabs.forEach(function (b, i) { btn(b, function () { pick(Math.floor(st.sc / PER) * PER + i); }); });
-    el.groups.forEach(function (b, i) { btn(b, function () { pick(i * PER); }); });
+    el.tabs.forEach(function (b, i) { btn(b, function () { pick(STARTS[grpOf(st.sc)] + i); }); });
+    el.groups.forEach(function (b, i) { btn(b, function () { pick(STARTS[i]); }); });
     btn(el.next, next); btn(el.prev, prev); btn(document.getElementById('sim-restart'), restart);
     // toccare il terminale fa avanzare
     document.getElementById('sim-termbox').addEventListener('click', next);
@@ -371,8 +400,8 @@
     bind(13, 'Enter', 'Simulatore: avanti · step', next, function () { if (Reveal.isOverview()) Reveal.toggleOverview(false); });
     bind(40, 'Down', 'Simulatore: avanti · step', next, function () { Reveal.next(); });
     bind(38, 'Up', 'Simulatore: indietro · back', prev, function () { Reveal.prev(); });
-    for (var n = 0; n < 9; n++) (function (n) {
-      bind(49 + n, String(n + 1), 'Scenario ' + (n + 1), function () { pick(n); });
+    for (var n = 0; n < 10; n++) (function (n) {
+      bind(n < 9 ? 49 + n : 48, String(n < 9 ? n + 1 : 0), 'Scenario ' + (n + 1), function () { pick(n); });
     })(n);
     bind(82, 'R', 'Simulatore: ricomincia · restart', restart);
     Reveal.on('slidechanged', function () { if (isActive()) render(); });

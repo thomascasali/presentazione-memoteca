@@ -482,3 +482,4 @@ html:not(.portrait) #provalo .body{gap:5px}
 html:not(.portrait) #provalo .body>p:not(.dim){font-size:var(--fs-sm);margin:0}
 html:not(.portrait) #provalo .dim{font-size:var(--fs-xs)}
 html:not(.portrait) #provalo pre code{font-size:.74em;padding-top:2px;padding-bottom:2px}
+.sim-tab[hidden]{display:none}

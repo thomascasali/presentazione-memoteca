@@ -242,8 +242,44 @@ No completion claims without fresh evidence of execution.
 <p class="callout sm"><span lang="it">Il quick-worker può usare questa skill: l'agente è chi lavora, la skill è come lavora.</span><span lang="en">The quick-worker can use this skill: the agent is who works, the skill is how they work.</span></p></div>
 <aside class="notes"><div lang="it"><p>Avete visto un agente: la sua description è un annuncio di lavoro. La legge il lead per scegliere a chi passare un incarico, e chi lo riceve lavora per conto suo, con il suo modello. Ora una skill: stesso formato, ma la description è una condizione. Non chiama nessuno: dice a chi sta già lavorando "in questo caso, segui questi passi". L'agente è un collega a cui passi il lavoro. La skill è la scheda di procedura che tieni sulla scrivania. Si vede anche nel file: l'agente ha la riga model:, la skill no; la skill dice anche quando NON usarla, perché si attiva da sola durante il lavoro.</p></div><div lang="en"><p>You have seen an agent: its description is a job ad. The lead reads it to choose who gets a task, and whoever gets it works on their own, with their own model. Now a skill: same format, but the description is a condition. It calls no one: it tells whoever is already working "in this case, follow these steps". The agent is a colleague you hand work to. The skill is the procedure card you keep on your desk. You can see it in the file too: the agent has a model: line, the skill does not; the skill also says when NOT to use it, because it switches on by itself during the work.</p></div></aside>
 </section>
+<section id="comando" class="g-agents">
+<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">Un comando</span><span lang="en">A command</span></p>
+<h2>.claude/commands/help-handoff.md</h2>
+<div class="body"><div class="excerpt">
+<p class="src mono small"><span lang="it">.claude/commands/help-handoff.md · estratto ripulito</span><span lang="en">.claude/commands/help-handoff.md · cleaned-up excerpt, translated; the original is in Italian</span></p>
+<pre lang="it"><code class="language-yaml" data-trim data-line-numbers="2,9,11">---
+description: Chiude i casi di assistenza che il giro automatico ha lasciato aperti
+argument-hint: "[file del caso, opzionale]"
+---
+Per ogni caso aperto, prima gli urgenti:
+1. Rileggi il caso e la mail: se è già risolto, archivialo.
+2. Ricontrolla la diagnosi sui dati di produzione, in sola lettura.
+3. Se serve una decisione di Thomas, chiedila: tutte insieme, all'inizio.
+4. Correggi: prova a secco, backup, poi applica.
+5. Verifica il risultato come lo vedrebbe l'utente.
+6. Prepara la bozza di risposta. Mai inviare.
+7. Aggiorna le etichette della mail.
+8. Archivia il caso con l'esito.</code></pre>
+<pre lang="en"><code class="language-yaml" data-trim data-line-numbers="2,9,11">---
+description: Closes the support cases the automatic run left open
+argument-hint: "[case file, optional]"
+---
+For each open case, urgent ones first:
+1. Re-read the case and the email: if already solved, archive it.
+2. Re-check the diagnosis on production data, read-only.
+3. If Thomas must decide, ask: all together, at the start.
+4. Fix: dry run, backup, then apply.
+5. Check the result as the user would see it.
+6. Draft the reply. Never send.
+7. Update the email labels.
+8. Archive the case with the outcome.</code></pre>
+</div>
+<ul class="caps cc"><li><span lang="it">Parte solo quando lo scrivi tu: /help-handoff. La description è un'etichetta nel menu, non una condizione.</span><span lang="en">It runs only when you type it: /help-handoff. The description is a menu label, not a condition.</span></li><li><span lang="it">Un prompt lungo e preciso che non riscrivi ogni volta.</span><span lang="en">A long, precise prompt you don't rewrite every time.</span></li></ul>
+<p class="callout sm"><span lang="it">Agente: chi lavora. Skill: come lavora. Comando: quando lo decidi tu.</span><span lang="en">Agent: who works. Skill: how they work. Command: when you decide.</span></p></div>
+<aside class="notes"><div lang="it"><p>È un comando del progetto aibvc (assistenza via email): un giro automatico smista le mail e lascia aperti i casi che richiedono una correzione o una decisione; questo comando li chiude in una sessione con Thomas. L'estratto è ripulito: il file vero ha percorsi, id e comandi di produzione.</p><p>I comandi di progetto stanno in .claude/commands/ del progetto; Memoteca porta i suoi sei /kb-*.</p></div><div lang="en"><p>This is a command from the aibvc project (email support): an automatic run sorts the emails and leaves open the cases that need a fix or a decision; this command closes them in a session with Thomas. The excerpt is cleaned up: the real file holds paths, ids and production commands.</p><p>Project commands live in the project's .claude/commands/; Memoteca ships its own six /kb-*.</p></div></aside>
+</section>
 <section id="standard" class="g-agents">
-<p class="eyebrow mono"><span class="no">08</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
+<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
 <h2>standards/contrasto-ui.md</h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">standards/contrasto-ui.md</span><span lang="en">standards/contrasto-ui.md · translated excerpt, the original is in Italian</span></p>
@@ -279,7 +315,7 @@ quando:
 </section>
 <section class="stack">
 <section id="wiki" class="g-know">
-<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">Come è fatta la wiki</span><span lang="en">How the wiki is built</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -310,7 +346,7 @@ quando:
 <aside class="notes"><div lang="it"><p>La wiki è append-mostly: le decisioni superate si segnano come superseded, non si cancellano. Premere avanti per l'intestazione di una pagina.</p></div><div lang="en"><p>The wiki is append-mostly: superseded decisions are marked as such, not deleted. Press forward for a page header.</p></div></aside>
 </section>
 <section id="wiki-pagina" class="g-know">
-<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">L'intestazione di una pagina</span><span lang="en">A page header</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -335,7 +371,7 @@ quando:
 </section>
 <section class="stack">
 <section id="kb-stabile" class="g-know">
-<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Cosa contiene</span><span lang="en">What it holds</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">README.md · estratto, originale in inglese</span><span lang="en">README.md</span></p>
@@ -366,7 +402,7 @@ quando:
 <aside class="notes"><div lang="it"><p>L'albero del repository: agenti, pattern, skill, comandi, template. Premere avanti per l'esame di promozione.</p></div><div lang="en"><p>The repository tree: agents, patterns, skills, commands, templates. Press forward for the promotion exam.</p></div></aside>
 </section>
 <section id="kb-esame" class="g-know">
-<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Si entra solo per promozione</span><span lang="en">You get in only by promotion</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">commands/kb-promote.md</span><span lang="en">commands/kb-promote.md · translated excerpt, the original is in Italian</span></p>
@@ -395,7 +431,7 @@ And in every case:
 </section>
 </section>
 <section id="giro" class="g-end">
-<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
+<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
 <h2><span lang="it">Il cerchio si chiude nella sessione dopo</span><span lang="en">The loop closes in the next session</span></h2>
 <div class="body"><div class="flow loop">
 <div class="step"><span class="num mono">1</span><h3><span lang="it">Sessione</span><span lang="en">Session</span></h3><p><span lang="it">grezza</span><span lang="en">raw</span></p></div>

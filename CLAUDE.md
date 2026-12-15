@@ -1,4 +1,4 @@
-# Presentazione kb-workflow — Conoscenza che attraversa i progetti
+# Presentazione Memoteca: un metodo per lavorare con gli agenti AI
 
 ## Stack Tecnologico
 - HTML5 + CSS3 (CSS Grid, Flexbox, clamp(), media queries)

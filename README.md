@@ -1,4 +1,4 @@
-# Conoscenza che attraversa i progetti — come ho costruito un sistema di conoscenza per Claude Code
+# Memoteca: un metodo per lavorare con gli agenti AI
 
 Presentation available in English: https://thomascasali.github.io/presentazione-memoteca/?lang=en
 

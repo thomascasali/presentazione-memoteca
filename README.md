@@ -19,7 +19,7 @@ Tre voci raggiungibili dall'indice `index.html`. Lingua italiana di default, `?l
 | Voce | File | Contenuto | Slide |
 |------|------|-----------|-------|
 | Presentazione | `presentazione.html` | Cosa si porta in altri strumenti e corrispondenze con Codex, il problema, cosa offre già Claude Code, l'idea, i tre livelli e l'esame di promozione, comandi, inizio sessione e standard per contesto, lead e agenti (quattro livelli di modello), gate del reviewer, review log, skill, pattern, fonte unica, ripristino, il quadro completo, limiti, installazione come plugin | 28 |
-| Sotto il cofano | `sotto-il-cofano.html` | Estratti dai file del toolkit 0.8.1: bootstrap, CLAUDE.md, orchestratore, agente, skill, agente e skill a confronto, un comando, scheda di standard, pagina wiki, KB stabile, il giro completo | 16 |
+| Sotto il cofano | `sotto-il-cofano.html` | Estratti dai file del toolkit 0.8.1: bootstrap, CLAUDE.md, orchestratore, agente, skill, agente e skill a confronto, un comando, skill e comando a confronto, riepilogo dei tre file, scheda di standard, pagina wiki, KB stabile, il giro completo | 18 |
 | Una sessione vera | `sessione-vera.html` | Simulatore di dieci sessioni di lavoro in tre parti, conoscenza, orchestrazione e qualità (Invio o freccia giù per avanzare, 1-9 e 0 per lo scenario) | 3 |
 
 Codice comune in `shared.css`, `shared.js` e `sim.js`. Solo reveal.js 5.1.0 da cdnjs, nessuna build. Export PDF con `?print-pdf`.

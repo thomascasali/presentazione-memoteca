@@ -274,12 +274,31 @@ For each open case, urgent ones first:
 7. Update the email labels.
 8. Archive the case with the outcome.</code></pre>
 </div>
-<ul class="caps cc"><li><span lang="it">Parte solo quando lo scrivi tu: /help-handoff. La description è un'etichetta nel menu, non una condizione.</span><span lang="en">It runs only when you type it: /help-handoff. The description is a menu label, not a condition.</span></li><li><span lang="it">Un prompt lungo e preciso che non riscrivi ogni volta.</span><span lang="en">A long, precise prompt you don't rewrite every time.</span></li></ul>
+<ul class="caps cc"><li><span lang="it">Parte quando lo scrivi tu: /help-handoff. In Claude Code comandi e skill oggi sono lo stesso meccanismo.</span><span lang="en">It runs when you type it: /help-handoff. In Claude Code, commands and skills are now the same mechanism.</span></li><li><span lang="it">Per avviarlo solo a mano: disable-model-invocation: true nel frontmatter.</span><span lang="en">To start it only by hand: disable-model-invocation: true in the frontmatter.</span></li></ul>
+</div>
+<aside class="notes"><div lang="it"><p>È un comando del progetto aibvc (assistenza via email): un giro automatico smista le mail e lascia aperti i casi che richiedono una correzione o una decisione; questo comando li chiude in una sessione con Thomas. L'estratto è ripulito: il file vero ha percorsi, id e comandi di produzione.</p><p>I comandi di progetto stanno in .claude/commands/ del progetto; Memoteca porta i suoi sei /kb-*. Un comando si avvia con /nome; per tenerlo solo a mano si mette disable-model-invocation: true nel frontmatter. Nella documentazione di Claude Code i comandi personalizzati sono stati unificati con le skill (code.claude.com/docs/en/skills, verificato il 15/12/2026): la slide dopo spiega la differenza.</p></div><div lang="en"><p>This is a command from the aibvc project (email support): an automatic run sorts the emails and leaves open the cases that need a fix or a decision; this command closes them in a session with Thomas. The excerpt is cleaned up: the real file holds paths, ids and production commands.</p><p>Project commands live in the project's .claude/commands/; Memoteca ships its own six /kb-*. A command starts with /name; to keep it manual-only you put disable-model-invocation: true in the frontmatter. In the Claude Code documentation, custom commands have been merged into skills (code.claude.com/docs/en/skills, checked on 15 December 2026): the next slide explains the difference.</p></div></aside>
+</section>
+<section id="skill-comando" class="g-agents">
+<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Skill e comando</span><span lang="en">Skill and command</span></p>
+<h2><span lang="it">Stessa procedura, altro avvio</span><span lang="en">Same procedure, different trigger</span></h2>
+<div class="body"><div class="cols2">
+<div class="card fragment"><h3><span lang="it">Skill: parte quando serve</span><span lang="en">Skill: starts when needed</span></h3>
+<p><span lang="it">La description è una condizione: il modello la legge e la attiva da solo quando il lavoro le somiglia. Puoi anche chiamarla tu con /nome.</span><span lang="en">The description is a condition: the model reads it and starts the skill on its own when the work matches. You can also call it yourself with /name.</span></p></div>
+<div class="card fragment"><h3><span lang="it">Comando: parte quando lo decidi tu</span><span lang="en">Command: starts when you decide</span></h3>
+<p><span lang="it">Lo scrivi tu: /help-handoff. Fa per le procedure da avviare di persona, come una correzione in produzione. Con disable-model-invocation: true il modello non lo avvia da solo.</span><span lang="en">You type it: /help-handoff. It suits procedures you start yourself, like a fix in production. With disable-model-invocation: true the model won't start it on its own.</span></p></div>
+</div>
+<p class="callout sm"><span lang="it">Oggi in Claude Code sono lo stesso meccanismo: cambia chi decide quando parte.</span><span lang="en">In Claude Code they are now the same mechanism: what changes is who decides when it starts.</span></p></div>
+<aside class="notes"><div lang="it"><p>Nella documentazione di Claude Code i comandi personalizzati sono stati unificati con le skill: «Custom commands have been merged into skills». Una skill si invoca anche con /nome. Con disable-model-invocation: true parte solo a mano; con user-invocable: false la può usare solo il modello. Un file in .claude/commands/ continua a funzionare. Fonte: code.claude.com/docs/en/skills, verificata il 15 dicembre 2026.</p></div><div lang="en"><p>In the Claude Code documentation, custom commands have been merged into skills: "Custom commands have been merged into skills". A skill can also be invoked with /name. With disable-model-invocation: true it starts only by hand; with user-invocable: false only the model can use it. A file in .claude/commands/ keeps working. Source: code.claude.com/docs/en/skills, checked on 15 December 2026.</p></div></aside>
+</section>
+<section id="tre-file" class="g-agents">
+<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Riepilogo</span><span lang="en">Recap</span></p>
+<h2><span lang="it">Tre file, tre domande</span><span lang="en">Three files, three questions</span></h2>
+<div class="body"><div class="tbl cmp"><div class="trow thead mono"><div></div><div><span lang="it">Agente</span><span lang="en">Agent</span></div><div>Skill</div><div><span lang="it">Comando</span><span lang="en">Command</span></div></div><div class="trow"><div class="tname"><span lang="it">Dove sta</span><span lang="en">Where it lives</span></div><div><span class="cl"><span lang="it">Agente: </span><span lang="en">Agent: </span></span><code><span lang="it">agents/nome.md</span><span lang="en">agents/name.md</span></code></div><div><span class="cl"><span lang="it">Skill: </span><span lang="en">Skill: </span></span><code><span lang="it">skills/nome/SKILL.md</span><span lang="en">skills/name/SKILL.md</span></code></div><div><span class="cl"><span lang="it">Comando: </span><span lang="en">Command: </span></span><code><span lang="it">commands/nome.md</span><span lang="en">commands/name.md</span></code></div></div><div class="trow"><div class="tname"><span lang="it">Risponde a</span><span lang="en">Answers</span></div><div><span class="cl"><span lang="it">Agente: </span><span lang="en">Agent: </span></span><span lang="it">chi lavora</span><span lang="en">who works</span></div><div><span class="cl"><span lang="it">Skill: </span><span lang="en">Skill: </span></span><span lang="it">come si lavora</span><span lang="en">how to work</span></div><div><span class="cl"><span lang="it">Comando: </span><span lang="en">Command: </span></span><span lang="it">quando lo decidi tu</span><span lang="en">when you decide</span></div></div><div class="trow"><div class="tname"><span lang="it">Chi lo fa partire</span><span lang="en">Who starts it</span></div><div><span class="cl"><span lang="it">Agente: </span><span lang="en">Agent: </span></span><span lang="it">il lead, delegando</span><span lang="en">the lead, by delegating</span></div><div><span class="cl"><span lang="it">Skill: </span><span lang="en">Skill: </span></span><span lang="it">il modello da solo, o tu con /nome</span><span lang="en">the model on its own, or you with /name</span></div><div><span class="cl"><span lang="it">Comando: </span><span lang="en">Command: </span></span><span lang="it">tu, con /nome</span><span lang="en">you, with /name</span></div></div><div class="trow"><div class="tname"><span lang="it">La description è</span><span lang="en">The description is</span></div><div><span class="cl"><span lang="it">Agente: </span><span lang="en">Agent: </span></span><span lang="it">un annuncio di lavoro</span><span lang="en">a job ad</span></div><div><span class="cl"><span lang="it">Skill: </span><span lang="en">Skill: </span></span><span lang="it">una condizione</span><span lang="en">a condition</span></div><div><span class="cl"><span lang="it">Comando: </span><span lang="en">Command: </span></span><span lang="it">la voce nel menu /</span><span lang="en">the entry in the / menu</span></div></div><div class="trow"><div class="tname"><span lang="it">Modello</span><span lang="en">Model</span></div><div><span class="cl"><span lang="it">Agente: </span><span lang="en">Agent: </span></span><span lang="it">il suo</span><span lang="en">its own</span></div><div><span class="cl"><span lang="it">Skill: </span><span lang="en">Skill: </span></span><span lang="it">quello di chi la usa</span><span lang="en">the user's</span></div><div><span class="cl"><span lang="it">Comando: </span><span lang="en">Command: </span></span><span lang="it">quello della sessione</span><span lang="en">the session's</span></div></div></div>
 <p class="callout sm"><span lang="it">Agente: chi lavora. Skill: come lavora. Comando: quando lo decidi tu.</span><span lang="en">Agent: who works. Skill: how they work. Command: when you decide.</span></p></div>
-<aside class="notes"><div lang="it"><p>È un comando del progetto aibvc (assistenza via email): un giro automatico smista le mail e lascia aperti i casi che richiedono una correzione o una decisione; questo comando li chiude in una sessione con Thomas. L'estratto è ripulito: il file vero ha percorsi, id e comandi di produzione.</p><p>I comandi di progetto stanno in .claude/commands/ del progetto; Memoteca porta i suoi sei /kb-*.</p></div><div lang="en"><p>This is a command from the aibvc project (email support): an automatic run sorts the emails and leaves open the cases that need a fix or a decision; this command closes them in a session with Thomas. The excerpt is cleaned up: the real file holds paths, ids and production commands.</p><p>Project commands live in the project's .claude/commands/; Memoteca ships its own six /kb-*.</p></div></aside>
+<aside class="notes"><div lang="it"><p>Il riepilogo di agente, skill e comando. L'agente è chi lavora e ha un modello suo. La skill è come si lavora e gira con il modello di chi la usa. Il comando è il momento che decidi tu. Oggi skill e comando sono lo stesso meccanismo in Claude Code, quindi la differenza sta in chi decide quando parte, non nel file.</p></div><div lang="en"><p>The recap of agent, skill and command. The agent is who works and has its own model. The skill is how to work and runs on the model of whoever uses it. The command is the moment you decide. In Claude Code, skills and commands are now the same mechanism, so the difference is who decides when it starts, not the file.</p></div></aside>
 </section>
 <section id="standard" class="g-agents">
-<p class="eyebrow mono"><span class="no">09</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
+<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">Una scheda di standard</span><span lang="en">A standards card</span></p>
 <h2>standards/contrasto-ui.md</h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">standards/contrasto-ui.md</span><span lang="en">standards/contrasto-ui.md · translated excerpt, the original is in Italian</span></p>
@@ -315,7 +334,7 @@ quando:
 </section>
 <section class="stack">
 <section id="wiki" class="g-know">
-<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">Come è fatta la wiki</span><span lang="en">How the wiki is built</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -346,7 +365,7 @@ quando:
 <aside class="notes"><div lang="it"><p>La wiki è append-mostly: le decisioni superate si segnano come superseded, non si cancellano. Premere avanti per l'intestazione di una pagina.</p></div><div lang="en"><p>The wiki is append-mostly: superseded decisions are marked as such, not deleted. Press forward for a page header.</p></div></aside>
 </section>
 <section id="wiki-pagina" class="g-know">
-<p class="eyebrow mono"><span class="no">10</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
+<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Una pagina wiki</span><span lang="en">A wiki page</span></p>
 <h2><span lang="it">L'intestazione di una pagina</span><span lang="en">A page header</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">llm-wiki-template/schema.md</span><span lang="en">llm-wiki-template/schema.md · translated excerpt, the original is in Italian</span></p>
@@ -371,7 +390,7 @@ quando:
 </section>
 <section class="stack">
 <section id="kb-stabile" class="g-know">
-<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Cosa contiene</span><span lang="en">What it holds</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">README.md · estratto, originale in inglese</span><span lang="en">README.md</span></p>
@@ -402,7 +421,7 @@ quando:
 <aside class="notes"><div lang="it"><p>L'albero del repository: agenti, pattern, skill, comandi, template. Premere avanti per l'esame di promozione.</p></div><div lang="en"><p>The repository tree: agents, patterns, skills, commands, templates. Press forward for the promotion exam.</p></div></aside>
 </section>
 <section id="kb-esame" class="g-know">
-<p class="eyebrow mono"><span class="no">11</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
+<p class="eyebrow mono"><span class="no">13</span> · <span lang="it">La KB stabile</span><span lang="en">The stable KB</span></p>
 <h2><span lang="it">Si entra solo per promozione</span><span lang="en">You get in only by promotion</span></h2>
 <div class="body"><div class="excerpt">
 <p class="src mono small"><span lang="it">commands/kb-promote.md</span><span lang="en">commands/kb-promote.md · translated excerpt, the original is in Italian</span></p>
@@ -431,7 +450,7 @@ And in every case:
 </section>
 </section>
 <section id="giro" class="g-end">
-<p class="eyebrow mono"><span class="no">12</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
+<p class="eyebrow mono"><span class="no">14</span> · <span lang="it">Il giro completo</span><span lang="en">The full loop</span></p>
 <h2><span lang="it">Il cerchio si chiude nella sessione dopo</span><span lang="en">The loop closes in the next session</span></h2>
 <div class="body"><div class="flow loop">
 <div class="step"><span class="num mono">1</span><h3><span lang="it">Sessione</span><span lang="en">Session</span></h3><p><span lang="it">grezza</span><span lang="en">raw</span></p></div>

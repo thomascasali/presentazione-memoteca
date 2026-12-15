@@ -495,3 +495,12 @@ html.portrait .pillars b{flex:none;font-size:13px}
 html:not(.portrait) .title h1{font-size:calc(var(--fs-h1) - 14px)}
 html:not(.portrait) .title-wrap{gap:14px}
 html:not(.portrait) .title .pillars li{font-size:calc(var(--fs-body) - 5px)}
+.tbl.cmp .trow{grid-template-columns:.9fr 1fr 1fr 1fr;gap:16px;padding:8px 4px;font-size:calc(var(--fs-sm) - 4px);line-height:1.25}
+.tbl.cmp .trow.thead{font-size:var(--fs-xs)}
+.tbl.cmp .tname{color:var(--muted)}
+.tbl.cmp .cl{display:none}
+.tbl.cmp code{font-size:.85em}
+html.portrait .tbl.cmp .trow{grid-template-columns:1fr;gap:1px;padding:6px 2px;font-size:17px}
+html.portrait .tbl.cmp .trow.thead{display:none}
+html.portrait .tbl.cmp .tname{font:600 14px 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+html.portrait .tbl.cmp .cl{display:inline;color:var(--muted)}

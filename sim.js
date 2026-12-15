@@ -29,9 +29,9 @@
           { l: [['lead', 'Lead: cerco in KB un pattern sugli importi arrotondati'], ['kb', 'KB: letta, nessun pattern. Da qui è in sola lettura']], on: ['kb'], n: 'La KB si legge anche dal cloud. Non si scrive.' },
           { l: [['lead', 'Lead: causa trovata, si sommano importi già arrotondati. Arrotondo una volta sola, sul totale'], ['success', 'test sui preventivi: verdi']], on: ['cloud'], n: 'Il lavoro si fa e si prova come in locale.' },
           { l: [['lead', 'Lead: la lezione vale anche per altri progetti, ma da qui non posso scriverla né in KB né in wiki']], on: ['kb', 'cloud'], n: 'Meglio dichiararlo che perderla.' },
-          { l: [['command', 'scrivo docs/kb-handoff/arrotondamenti.md'], ['success', 'nota nel repo: cosa è successo, come è stato provato, nessun segreto']], on: ['handoff'], n: 'La nota viaggia con il repo, nello stesso commit del fix.' },
-          { l: [['prompt', '(sul tuo computer) /kb-ingest lesson arrotondamenti, dal testo di docs/kb-handoff/arrotondamenti.md']], on: ['wiki'], n: '/kb-ingest non legge docs/kb-handoff/: la nota si porta in wiki a mano, come testo della lezione.' },
-          { l: [['success', 'wiki: sorgente salvata, pagina del progetto aggiornata, riga nel log'], ['lead', 'Lead: tolgo la nota da docs/kb-handoff/ e faccio il commit']], on: ['wiki', 'handoff'], n: 'La nota ha fatto da ponte, poi sparisce: la fonte resta la wiki.' }
+          { l: [['command', 'scrivo docs/kb-handoff/arrotondamenti.md'], ['success', 'nota nel repo: cosa è successo, come è stato provato, nessun segreto']], on: ['handoff'], n: 'La nota viaggia con il repo, nello stesso commit del fix. Vale anche per Codex: con la skill kb-handoff lascia una nota così.' },
+          { l: [['prompt', '(sul tuo computer, nel progetto) /kb-ingest handoff']], on: ['wiki'], n: '/kb-ingest handoff trova da solo le note in docs/kb-handoff/ e le porta in wiki secondo la loro sezione "Dove va".' },
+          { l: [['success', 'wiki aggiornata: pagina del progetto e riga nel log'], ['lead', 'Lead: nota consolidata e rimossa da docs/kb-handoff/ (commit nel progetto se era tracciata)']], on: ['wiki', 'handoff'], n: 'La nota ha fatto da ponte, poi sparisce: la fonte resta la wiki.' }
         ],
         moral: 'Una sessione che non può scrivere in KB lascia una nota, non una lezione persa.'
       },
@@ -163,9 +163,9 @@
           { l: [['lead', 'Lead: searching the KB for a pattern on rounded amounts'], ['kb', 'KB: read, no pattern. From here it is read-only']], on: ['kb'], n: 'The KB can be read from the cloud. It cannot be written.' },
           { l: [['lead', 'Lead: cause found, amounts that were already rounded get added up. I round once, on the total'], ['success', 'quote tests: green']], on: ['cloud'], n: 'The work gets done and proven as it would locally.' },
           { l: [['lead', 'Lead: the lesson applies to other projects too, but from here I cannot write it to the KB or the wiki']], on: ['kb', 'cloud'], n: 'Better to say so than to lose it.' },
-          { l: [['command', 'writing docs/kb-handoff/rounding.md'], ['success', 'note in the repo: what happened, how it was proven, no secrets']], on: ['handoff'], n: 'The note travels with the repo, in the same commit as the fix.' },
-          { l: [['prompt', '(on your computer) /kb-ingest lesson rounding, from the text of docs/kb-handoff/rounding.md']], on: ['wiki'], n: '/kb-ingest does not read docs/kb-handoff/: you carry the note into the wiki by hand, as the text of the lesson.' },
-          { l: [['success', 'wiki: source saved, project page updated, line added to the log'], ['lead', 'Lead: removing the note from docs/kb-handoff/ and committing']], on: ['wiki', 'handoff'], n: 'The note was a bridge, then it goes: the source stays the wiki.' }
+          { l: [['command', 'writing docs/kb-handoff/rounding.md'], ['success', 'note in the repo: what happened, how it was proven, no secrets']], on: ['handoff'], n: 'The note travels with the repo, in the same commit as the fix. The same bridge works for Codex: with the kb-handoff skill it leaves a note like this.' },
+          { l: [['prompt', '(on your computer, in the project) /kb-ingest handoff']], on: ['wiki'], n: '/kb-ingest handoff finds the notes in docs/kb-handoff/ by itself and brings them into the wiki according to their "Where it goes" section.' },
+          { l: [['success', 'wiki updated: project page and line in the log'], ['lead', 'Lead: note consolidated and removed from docs/kb-handoff/ (committed in the project if it was tracked)']], on: ['wiki', 'handoff'], n: 'The note was a bridge, then it goes: the source stays the wiki.' }
         ],
         moral: 'A session that cannot write to the KB leaves a note, not a lost lesson.'
       },
